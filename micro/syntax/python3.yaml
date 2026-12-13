@@ -1,0 +1,237 @@
+# One Dark Science – Python syntax for Micro 2.0.14
+# Regex-based highlighting; not a Python parser.
+filetype: python
+
+detect:
+    filename: "\\.py(3|w)?$"
+    header: "^#!.*/(env +)?python(3)?$"
+
+rules:
+    - special: "^\\s*(from|import)\\s+[^#;]+"
+    - identifier: "\\b(abs|all|any|ascii|bin|breakpoint|callable|chr|compile|delattr|dir|divmod|eval|exec|format|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|max|min|next|oct|open|ord|pow|print|repr|round|setattr|sorted|sum|vars|__import__)\\b"
+    - type: "\\b(bool|bytearray|bytes|classmethod|complex|dict|enumerate|filter|float|frozenset|int|list|map|memoryview|object|property|range|reversed|set|slice|staticmethod|str|super|tuple|type|zip)\\b"
+    - type: "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b"
+    - constant: "\\b[A-Z][A-Z0-9_]+\\b"
+    - identifier.var: "\\b(self|cls|__[A-Za-z_0-9]+__)\\b"
+    - identifier: "\\bdef[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+    - identifier: "\\b[A-Za-z_][A-Za-z_0-9]*[ \\t]*\\("
+    - type: "\\bclass[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+    - type: "\\b(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|LookupError|MemoryError|NameError|OSError|ReferenceError|RuntimeError|StopIteration|StopAsyncIteration|SyntaxError|SystemError|TypeError|ValueError|Warning|ZeroDivisionError|IndexError|KeyError|FileNotFoundError|PermissionError|NotImplementedError|ModuleNotFoundError|UnboundLocalError|KeyboardInterrupt|SystemExit|UnicodeError|UnicodeDecodeError|UnicodeEncodeError)\\b"
+    - preproc: "^\\s*@[A-Za-z_][A-Za-z_0-9]*(\\.[A-Za-z_][A-Za-z_0-9]*)*"
+    - statement: "\\b(as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|match|nonlocal|pass|raise|return|try|while|with|yield)\\b"
+    - constant: "\\b(Ellipsis|None|True|False)\\b"
+    - symbol: "[.,:;]"
+    - symbol.operator: "[~^+*|=!%@<>/\\-&]"
+    - symbol.operator: "\\b(and|or|not|in|is)\\b"
+    - symbol.brackets: "[(){}\\[\\]]"
+    - constant.number: "\\b[0-9](_?[0-9])*(\\.[0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?[jJ]?\\b"
+    - constant.number: "\\b0[bB](_?[01])+\\b"
+    - constant.number: "\\b0[oO](_?[0-7])+\\b"
+    - constant.number: "\\b0[xX](_?[0-9a-fA-F])+\\b"
+    - type: "->[ \\t]*None\\b"
+    - symbol.operator: "->"
+    - constant.string:
+        start: "\\b([fF][rR]?|[rR][fF])\"\"\""
+        end: "\"\"\""
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+            - default:
+                start: "\\{"
+                end: "(\\}|$)"
+                skip: "\\{\\{"
+                rules:
+                    - identifier: "\\b(abs|all|any|ascii|bin|breakpoint|callable|chr|compile|delattr|dir|divmod|eval|exec|format|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|max|min|next|oct|open|ord|pow|print|repr|round|setattr|sorted|sum|vars|__import__)\\b"
+                    - type: "\\b(bool|bytearray|bytes|classmethod|complex|dict|enumerate|filter|float|frozenset|int|list|map|memoryview|object|property|range|reversed|set|slice|staticmethod|str|super|tuple|type|zip)\\b"
+                    - type: "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b"
+                    - constant: "\\b[A-Z][A-Z0-9_]+\\b"
+                    - identifier.var: "\\b(self|cls|__[A-Za-z_0-9]+__)\\b"
+                    - identifier: "\\bdef[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - identifier: "\\b[A-Za-z_][A-Za-z_0-9]*[ \\t]*\\("
+                    - type: "\\bclass[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - type: "\\b(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|LookupError|MemoryError|NameError|OSError|ReferenceError|RuntimeError|StopIteration|StopAsyncIteration|SyntaxError|SystemError|TypeError|ValueError|Warning|ZeroDivisionError|IndexError|KeyError|FileNotFoundError|PermissionError|NotImplementedError|ModuleNotFoundError|UnboundLocalError|KeyboardInterrupt|SystemExit|UnicodeError|UnicodeDecodeError|UnicodeEncodeError)\\b"
+                    - statement: "\\b(as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|match|nonlocal|pass|raise|return|try|while|with|yield)\\b"
+                    - constant: "\\b(Ellipsis|None|True|False)\\b"
+                    - symbol: "[.,:;]"
+                    - symbol.operator: "[~^+*|=!%@<>/\\-&]"
+                    - symbol.operator: "\\b(and|or|not|in|is)\\b"
+                    - symbol.brackets: "[(){}\\[\\]]"
+                    - constant.number: "\\b[0-9](_?[0-9])*(\\.[0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?[jJ]?\\b"
+                    - constant.number: "\\b0[bB](_?[01])+\\b"
+                    - constant.number: "\\b0[oO](_?[0-7])+\\b"
+                    - constant.number: "\\b0[xX](_?[0-9a-fA-F])+\\b"
+                    - type: "->[ \\t]*None\\b"
+                    - symbol.operator: "->"
+                    - constant.string:
+                        start: "\""
+                        end: "(\"|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+                    - constant.string:
+                        start: "'"
+                        end: "('|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "\\b([fF][rR]?|[rR][fF])'''"
+        end: "'''"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+            - default:
+                start: "\\{"
+                end: "(\\}|$)"
+                skip: "\\{\\{"
+                rules:
+                    - identifier: "\\b(abs|all|any|ascii|bin|breakpoint|callable|chr|compile|delattr|dir|divmod|eval|exec|format|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|max|min|next|oct|open|ord|pow|print|repr|round|setattr|sorted|sum|vars|__import__)\\b"
+                    - type: "\\b(bool|bytearray|bytes|classmethod|complex|dict|enumerate|filter|float|frozenset|int|list|map|memoryview|object|property|range|reversed|set|slice|staticmethod|str|super|tuple|type|zip)\\b"
+                    - type: "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b"
+                    - constant: "\\b[A-Z][A-Z0-9_]+\\b"
+                    - identifier.var: "\\b(self|cls|__[A-Za-z_0-9]+__)\\b"
+                    - identifier: "\\bdef[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - identifier: "\\b[A-Za-z_][A-Za-z_0-9]*[ \\t]*\\("
+                    - type: "\\bclass[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - type: "\\b(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|LookupError|MemoryError|NameError|OSError|ReferenceError|RuntimeError|StopIteration|StopAsyncIteration|SyntaxError|SystemError|TypeError|ValueError|Warning|ZeroDivisionError|IndexError|KeyError|FileNotFoundError|PermissionError|NotImplementedError|ModuleNotFoundError|UnboundLocalError|KeyboardInterrupt|SystemExit|UnicodeError|UnicodeDecodeError|UnicodeEncodeError)\\b"
+                    - statement: "\\b(as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|match|nonlocal|pass|raise|return|try|while|with|yield)\\b"
+                    - constant: "\\b(Ellipsis|None|True|False)\\b"
+                    - symbol: "[.,:;]"
+                    - symbol.operator: "[~^+*|=!%@<>/\\-&]"
+                    - symbol.operator: "\\b(and|or|not|in|is)\\b"
+                    - symbol.brackets: "[(){}\\[\\]]"
+                    - constant.number: "\\b[0-9](_?[0-9])*(\\.[0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?[jJ]?\\b"
+                    - constant.number: "\\b0[bB](_?[01])+\\b"
+                    - constant.number: "\\b0[oO](_?[0-7])+\\b"
+                    - constant.number: "\\b0[xX](_?[0-9a-fA-F])+\\b"
+                    - type: "->[ \\t]*None\\b"
+                    - symbol.operator: "->"
+                    - constant.string:
+                        start: "\""
+                        end: "(\"|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+                    - constant.string:
+                        start: "'"
+                        end: "('|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "\\b([fF][rR]?|[rR][fF])\""
+        end: "(\"|$)"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+            - default:
+                start: "\\{"
+                end: "(\\}|$)"
+                skip: "\\{\\{"
+                rules:
+                    - identifier: "\\b(abs|all|any|ascii|bin|breakpoint|callable|chr|compile|delattr|dir|divmod|eval|exec|format|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|max|min|next|oct|open|ord|pow|print|repr|round|setattr|sorted|sum|vars|__import__)\\b"
+                    - type: "\\b(bool|bytearray|bytes|classmethod|complex|dict|enumerate|filter|float|frozenset|int|list|map|memoryview|object|property|range|reversed|set|slice|staticmethod|str|super|tuple|type|zip)\\b"
+                    - type: "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b"
+                    - constant: "\\b[A-Z][A-Z0-9_]+\\b"
+                    - identifier.var: "\\b(self|cls|__[A-Za-z_0-9]+__)\\b"
+                    - identifier: "\\bdef[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - identifier: "\\b[A-Za-z_][A-Za-z_0-9]*[ \\t]*\\("
+                    - type: "\\bclass[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - type: "\\b(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|LookupError|MemoryError|NameError|OSError|ReferenceError|RuntimeError|StopIteration|StopAsyncIteration|SyntaxError|SystemError|TypeError|ValueError|Warning|ZeroDivisionError|IndexError|KeyError|FileNotFoundError|PermissionError|NotImplementedError|ModuleNotFoundError|UnboundLocalError|KeyboardInterrupt|SystemExit|UnicodeError|UnicodeDecodeError|UnicodeEncodeError)\\b"
+                    - statement: "\\b(as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|match|nonlocal|pass|raise|return|try|while|with|yield)\\b"
+                    - constant: "\\b(Ellipsis|None|True|False)\\b"
+                    - symbol: "[.,:;]"
+                    - symbol.operator: "[~^+*|=!%@<>/\\-&]"
+                    - symbol.operator: "\\b(and|or|not|in|is)\\b"
+                    - symbol.brackets: "[(){}\\[\\]]"
+                    - constant.number: "\\b[0-9](_?[0-9])*(\\.[0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?[jJ]?\\b"
+                    - constant.number: "\\b0[bB](_?[01])+\\b"
+                    - constant.number: "\\b0[oO](_?[0-7])+\\b"
+                    - constant.number: "\\b0[xX](_?[0-9a-fA-F])+\\b"
+                    - type: "->[ \\t]*None\\b"
+                    - symbol.operator: "->"
+                    - constant.string:
+                        start: "\""
+                        end: "(\"|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+                    - constant.string:
+                        start: "'"
+                        end: "('|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "\\b([fF][rR]?|[rR][fF])'"
+        end: "('|$)"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+            - default:
+                start: "\\{"
+                end: "(\\}|$)"
+                skip: "\\{\\{"
+                rules:
+                    - identifier: "\\b(abs|all|any|ascii|bin|breakpoint|callable|chr|compile|delattr|dir|divmod|eval|exec|format|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|max|min|next|oct|open|ord|pow|print|repr|round|setattr|sorted|sum|vars|__import__)\\b"
+                    - type: "\\b(bool|bytearray|bytes|classmethod|complex|dict|enumerate|filter|float|frozenset|int|list|map|memoryview|object|property|range|reversed|set|slice|staticmethod|str|super|tuple|type|zip)\\b"
+                    - type: "\\b[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*\\b"
+                    - constant: "\\b[A-Z][A-Z0-9_]+\\b"
+                    - identifier.var: "\\b(self|cls|__[A-Za-z_0-9]+__)\\b"
+                    - identifier: "\\bdef[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - identifier: "\\b[A-Za-z_][A-Za-z_0-9]*[ \\t]*\\("
+                    - type: "\\bclass[ \\t]+[A-Za-z_][A-Za-z_0-9]*"
+                    - type: "\\b(BaseException|Exception|ArithmeticError|AssertionError|AttributeError|BufferError|EOFError|ImportError|LookupError|MemoryError|NameError|OSError|ReferenceError|RuntimeError|StopIteration|StopAsyncIteration|SyntaxError|SystemError|TypeError|ValueError|Warning|ZeroDivisionError|IndexError|KeyError|FileNotFoundError|PermissionError|NotImplementedError|ModuleNotFoundError|UnboundLocalError|KeyboardInterrupt|SystemExit|UnicodeError|UnicodeDecodeError|UnicodeEncodeError)\\b"
+                    - statement: "\\b(as|assert|async|await|break|case|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|match|nonlocal|pass|raise|return|try|while|with|yield)\\b"
+                    - constant: "\\b(Ellipsis|None|True|False)\\b"
+                    - symbol: "[.,:;]"
+                    - symbol.operator: "[~^+*|=!%@<>/\\-&]"
+                    - symbol.operator: "\\b(and|or|not|in|is)\\b"
+                    - symbol.brackets: "[(){}\\[\\]]"
+                    - constant.number: "\\b[0-9](_?[0-9])*(\\.[0-9](_?[0-9])*)?([eE][+-]?[0-9](_?[0-9])*)?[jJ]?\\b"
+                    - constant.number: "\\b0[bB](_?[01])+\\b"
+                    - constant.number: "\\b0[oO](_?[0-7])+\\b"
+                    - constant.number: "\\b0[xX](_?[0-9a-fA-F])+\\b"
+                    - type: "->[ \\t]*None\\b"
+                    - symbol.operator: "->"
+                    - constant.string:
+                        start: "\""
+                        end: "(\"|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+                    - constant.string:
+                        start: "'"
+                        end: "('|$)"
+                        skip: "\\\\."
+                        rules:
+                            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "\"\"\""
+        end: "\"\"\""
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "'''"
+        end: "'''"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "\""
+        end: "(\"|$)"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+    - constant.string:
+        start: "'"
+        end: "('|$)"
+        skip: "\\\\."
+        rules:
+            - constant.specialChar: "\\\\."
+    - comment:
+        start: "#"
+        end: "$"
+        rules:
+            - todo: "\\b(TODO|FIXME|HACK|BUG|NOTE|XXX)\\b:?"

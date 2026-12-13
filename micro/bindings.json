@@ -1,0 +1,12 @@
+{
+    "F6": "RemoveAllMultiCursors,SelectAll,command:textfilter ruff check --isolated --no-cache --preview --select 'E,F,W,N,I' --line-length 80 --fix-only --no-unsafe-fixes --quiet -",
+    "F7": "RemoveAllMultiCursors,SelectAll,command:textfilter ruff format --isolated --no-cache --line-length 80 -",
+    "F9": "command:lspcompletion",
+    "Alt-/": "lua:comment.comment",
+    "Alt-d": "command:definition",
+    "Alt-k": "command:hover",
+    "Alt-r": "command:references",
+    "Alt-s": "SaveAs",
+    "Ctrl-j": "command-edit:jump ",
+    "CtrlUnderscore": "lua:comment.comment"
+}

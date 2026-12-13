@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "inherit": "<<builtin>>"
+  },
+  "normal": {
+    "press": [
+      [
+        "f5",
+        [
+          "shell_execute_log",
+          "ruff",
+          "check",
+          "--isolated",
+          "--no-cache",
+          "--no-fix",
+          "--no-fix-only",
+          "--preview",
+          "--select",
+          "E,F,W,N,I",
+          "--line-length",
+          "80",
+          "--output-format",
+          "concise",
+          "--exit-zero",
+          "--",
+          "{{file}}"
+        ]
+      ],
+      [
+        "f6",
+        [
+          "select_all"
+        ],
+        [
+          "filter",
+          "ruff",
+          "check",
+          "--isolated",
+          "--no-cache",
+          "--preview",
+          "--select",
+          "E,F,W,N,I",
+          "--line-length",
+          "80",
+          "--fix-only",
+          "--no-unsafe-fixes",
+          "--quiet",
+          "-"
+        ]
+      ],
+      [
+        "f7",
+        "format"
+      ],
+      [
+        "f8",
+        [
+          "shell_execute_log",
+          "ruff",
+          "format",
+          "--isolated",
+          "--no-cache",
+          "--line-length",
+          "80",
+          "--diff",
+          "--",
+          "{{file}}"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+theme = "onedark-science"
+
+[editor]
+
+# Open files: "never", "multiple", "always"
+bufferline = "multiple"
+
+# Line numbers: "absolute", "relative"
+line-number = "relative"
+
+# Highlight current line
+cursorline = true
+
+# Color indicator for Normal, Insert and Select modes
+color-modes = true
+
+# Mouse support
+mouse = true
+
+# Format on save: true, false
+auto-format = false
+
+# Keep diagnostics in the margin; show one message at the cursor.
+end-of-line-diagnostics = "disable"
+
+# Dark columns 80 and 81
+rulers = [80, 81]
+
+# Popup borders: "none", "popup", "menu", "all"
+popup-border = "all"
+
+
+[editor.statusline]
+left = ["mode", "spinner", "file-absolute-path", "read-only-indicator", "file-modification-indicator"]
+
+
+[editor.cursor-shape]
+
+# Shapes: "block", "bar", "underline", "hidden"
+normal = "block"
+insert = "bar"
+select = "underline"
+
+
+[editor.indent-guides]
+
+# Show indentation guides: true, false
+render = true
+
+# Characters: "│", "╎", "┆", "┊"
+character = "│"
+
+
+[editor.whitespace.render]
+
+# Values: "none", "all"
+tab = "all"
+space = "none"
+newline = "none"
+
+
+# Optional: show hidden files in file picker
+# [editor.file-picker]
+# hidden = false
+
+
+# Optional: word completion from open buffers
+# Available in this development build
+# Default trigger-length = 7
+[editor.word-completion]
+trigger-length = 2
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+other-lines = "disable"
+max-diagnostics = 1
+
+[editor.lsp]
+display-inlay-hints = false
+display-messages = false
+display-progress-messages = false
+auto-signature-help = true
+display-signature-help-docs = false
+
+# Additional keys, not assigned in the upstream default keymap.
+# F5/F8 read the saved file. F6/F7 edit the buffer, without saving it.
+[keys.normal]
+F5 = ':sh ruff check --isolated --no-cache --no-fix --no-fix-only --preview --select E,F,W,N,I --line-length 80 --output-format concise --exit-zero -- "%{buffer_name}"'
+F6 = ["select_all", ":pipe ruff check --isolated --no-cache --preview --select E,F,W,N,I --line-length 80 --fix-only --no-unsafe-fixes --quiet - 2>/dev/null", "collapse_selection"]
+F7 = ":format"
+F8 = ':sh ruff format --isolated --no-cache --line-length 80 --diff -- "%{buffer_name}" 2>&1 || echo End of formatter output'

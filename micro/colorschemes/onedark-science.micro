@@ -1,0 +1,59 @@
+# One Dark Science for Micro 2.0.14
+# Based on Helix Science revision 6
+
+# Editor
+color-link default "#C2C9D4,#20242B"
+color-link cursor-line "#171B20"
+color-link color-column "#171B20"
+color-link selection "#C2C9D4,#2C3846"
+color-link line-number "#8993A3,#20242B"
+color-link current-line-number "#E5C07B,#171B20"
+color-link indent-char "#48515E"
+color-link match-brace "#20242B,#C5D4EA"
+
+# Syntax
+color-link comment "#848D88"
+color-link comment.bright "#848D88"
+color-link identifier "#61AFEF"
+color-link identifier.class "#61AFEF"
+color-link identifier.var "#C2C9D4"
+color-link identifier.macro "#61AFEF"
+color-link constant "#D19A66"
+color-link constant.number "#D19A66"
+color-link constant.bool "#D19A66"
+color-link constant.string "#90B084"
+color-link constant.string.url "underline #61AFEF"
+color-link constant.specialChar "#A5B4FC"
+color-link statement "#B694CC"
+color-link type "#E5C07B"
+color-link type.keyword "#B694CC"
+color-link symbol "#C2C9D4"
+color-link symbol.brackets "#C5D4EA"
+color-link symbol.operator "#A5B4FC"
+color-link symbol.tag "#61AFEF"
+color-link preproc "#61AFEF"
+color-link preproc.shebang "#848D88"
+color-link special "#80A5B0"
+color-link underlined "underline #61AFEF"
+color-link todo "bold #E5C07B"
+
+# Interface
+color-link statusline "#C2C9D4,#303640"
+color-link tabbar "#8993A3,#303640"
+color-link divider "#4B5565"
+color-link scrollbar "#4B5565"
+color-link message "#C2C9D4,#20242B"
+color-link hlsearch "#C2C9D4,#405E80"
+
+# Diagnostics
+color-link error "#FF5252"
+color-link error-message "#FF5252"
+color-link gutter-error "#FF5252"
+color-link gutter-warning "#E5C07B"
+color-link tab-error "#FF5252"
+color-link trailingws "#848D88"
+
+# Version control
+color-link diff-added "#98C379"
+color-link diff-modified "#E5C07B"
+color-link diff-deleted "#D19A66"

@@ -1,0 +1,177 @@
+# One Dark Science — standalone Helix theme, configuration revision 6
+# Target: Helix 25.07.1 (ffcec2ed).
+# Replaces the previous onedark-science theme without changing its name.
+# Colors are RGB, without alpha. No inherited theme styles.
+# No custom Tree-sitter queries required.
+
+# Syntax: Python and other programming / configuration languages
+"attribute" = "member"
+"type" = "type_color"
+"type.builtin" = "type_color"
+"constructor" = "function_color"
+"constant" = "number"
+"constant.builtin" = "number"
+"constant.numeric" = "number"
+"constant.character.escape" = "operator_color"
+"string" = "string_muted"
+"string.regexp" = "string_muted"
+"string.special" = "string_muted"
+"comment" = "comment_color"
+"variable" = "foreground"
+"variable.builtin" = "foreground"
+"variable.parameter" = "foreground"
+"variable.other.member" = "foreground"
+"namespace" = "member"
+"label" = "member"
+"keyword" = "keyword_color"
+"keyword.control" = "keyword_color"
+"keyword.control.import" = "keyword_color"
+"keyword.directive" = "keyword_color"
+"keyword.storage" = "keyword_color"
+"keyword.operator" = "operator_color"
+"operator" = "operator_color"
+"function" = "function_color"
+"function.builtin" = "function_color"
+"function.method" = "function_color"
+"function.macro" = "decorator_color"
+"punctuation" = "foreground"
+"punctuation.delimiter" = "foreground"
+"punctuation.bracket" = "bracket"
+"punctuation.special" = "bracket"
+"tag" = "function_color"
+"special" = "member"
+
+# Markdown: emphasis reflects the document's markup, not Python syntax.
+"markup.heading" = "function_color"
+"markup.heading.marker" = "member"
+"markup.heading.1" = "function_color"
+"markup.heading.2" = "function_color"
+"markup.heading.3" = "member"
+"markup.heading.4" = "member"
+"markup.heading.5" = "member"
+"markup.heading.6" = "member"
+"markup.list" = "member"
+"markup.list.checked" = "string_color"
+"markup.list.unchecked" = "member"
+"markup.bold" = { fg = "foreground", modifiers = ["bold"] }
+"markup.italic" = { fg = "foreground", modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "function_color", underline = { style = "line" } }
+"markup.link.text" = "function_color"
+"markup.link.label" = "member"
+"markup.quote" = "member"
+"markup.raw.inline" = "string_color"
+"markup.raw.block" = "foreground"
+"markup.normal" = "foreground"
+
+# Editor, cursors, selections and gutters
+"ui.background" = { bg = "background" }
+"ui.background.separator" = "border"
+"ui.text" = "foreground"
+"ui.cursor" = { fg = "background", bg = "line_number" }
+"ui.cursor.primary" = { fg = "background", bg = "line_number" }
+"ui.cursor.match" = { fg = "background", bg = "bracket" }
+"ui.selection" = { bg = "text_selection_secondary" }
+"ui.selection.primary" = { bg = "text_selection" }
+"ui.cursorline.primary" = { bg = "ruler" }
+"ui.cursorline.secondary" = { bg = "surface" }
+"ui.gutter" = { bg = "background" }
+"ui.gutter.selected" = { bg = "ruler" }
+"ui.linenr" = "line_number"
+"ui.linenr.selected" = "type_color"
+"ui.virtual" = "guide"
+"ui.virtual.indent-guide" = "guide"
+"ui.virtual.whitespace" = "comment_color"
+"ui.virtual.ruler" = { bg = "ruler" }
+"ui.virtual.inlay-hint" = "comment_color"
+"ui.virtual.inlay-hint.parameter" = "comment_color"
+"ui.virtual.inlay-hint.type" = "comment_color"
+"ui.virtual.wrap" = "guide"
+"ui.virtual.jump-label" = { fg = "background", bg = "type_color" }
+"ui.highlight" = { bg = "current_line" }
+"ui.highlight.frameline" = { bg = "selection_secondary" }
+"ui.debug" = "type_color"
+"ui.debug.breakpoint" = "type_color"
+"ui.debug.active" = "type_color"
+"tabstop" = { bg = "selection_secondary" }
+
+# Statusline and buffers: muted backgrounds, mode accents only in foreground
+"ui.statusline" = { fg = "foreground", bg = "surface" }
+"ui.statusline.inactive" = { fg = "line_number", bg = "background" }
+"ui.statusline.normal" = { fg = "function_color", bg = "surface" }
+"ui.statusline.insert" = { fg = "string_color", bg = "surface" }
+"ui.statusline.select" = { fg = "keyword_color", bg = "surface" }
+"ui.statusline.separator" = "border"
+"ui.bufferline" = { fg = "line_number", bg = "surface" }
+"ui.bufferline.active" = { fg = "foreground", bg = "current_line" }
+"ui.bufferline.background" = { bg = "surface" }
+
+# Menus, pickers and documentation
+"ui.popup" = { fg = "foreground", bg = "surface" }
+"ui.popup.info" = { fg = "foreground", bg = "surface" }
+"ui.help" = { fg = "foreground", bg = "surface" }
+"ui.window" = "border"
+"ui.text.focus" = { fg = "foreground", bg = "selection" }
+"ui.text.inactive" = "line_number"
+"ui.text.info" = "function_color"
+"ui.text.directory" = "function_color"
+"ui.menu" = { fg = "foreground", bg = "surface" }
+"ui.menu.selected" = { fg = "foreground", bg = "selection" }
+"ui.menu.scroll" = { fg = "line_number", bg = "surface" }
+"ui.picker.header" = { fg = "foreground", bg = "surface" }
+"ui.picker.header.column" = "line_number"
+"ui.picker.header.column.active" = "function_color"
+
+# Diagnostics: keep colored gutter markers, suppress text decorations.
+# Inline/end-of-line messages are controlled separately in config.toml.
+"error" = "error_color"
+"warning" = "type_color"
+"info" = "function_color"
+"hint" = "member"
+"diagnostic" = {}
+"diagnostic.error" = {}
+"diagnostic.warning" = {}
+"diagnostic.info" = {}
+"diagnostic.hint" = {}
+"diagnostic.unnecessary" = {}
+"diagnostic.deprecated" = {}
+
+# Version-control changes: use red only for errors, not deleted lines.
+"diff.plus" = "string_color"
+"diff.delta" = "type_color"
+"diff.minus" = "number"
+"diff.delta.moved" = "member"
+"diff.delta.conflict" = "keyword_color"
+
+[palette]
+# User-approved syntax colors
+background = "#20242B"
+foreground = "#C2C9D4"
+comment_color = "#848D88"
+keyword_color = "#B694CC"
+string_color = "#98C379"
+string_muted = "#90B084"
+number = "#D19A66"
+function_color = "#61AFEF"
+decorator_color = "#6EA9D0"
+type_color = "#E5C07B"
+member = "#80A5B0"
+bracket = "#C5D4EA"
+operator_color = "#A5B4FC"
+error_color = "#FF5252"
+
+# User-approved interface colors
+current_line = "#2B313C"
+line_number = "#8993A3"
+selection = "#405E80"
+
+# Additional interface colors (first-pass design)
+surface = "#303640"
+border = "#4B5565"
+guide = "#48515E"
+ruler = "#171B20"
+selection_secondary = "#394F6A"
+
+# Muted text selection; preserve independent menu and popup styles.
+text_selection = "#2C3846"
+text_selection_secondary = "#29343E"
