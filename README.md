@@ -7,9 +7,9 @@ Install the tool itself using the course instructions before applying its config
 
 | Tool | Configuration archive |
 | --- | --- |
-| flow_control | [flow_control.zip](downloads/flow_control.zip?raw=true) |
-| helix | [helix.zip](downloads/helix.zip?raw=true) |
-| micro | [micro.zip](downloads/micro.zip?raw=true) |
+| flow_control | [flow_control.zip](https://raw.githubusercontent.com/python-edu/tools-configs/main/downloads/flow_control.zip) |
+| helix | [helix.zip](https://raw.githubusercontent.com/python-edu/tools-configs/main/downloads/helix.zip) |
+| micro | [micro.zip](https://raw.githubusercontent.com/python-edu/tools-configs/main/downloads/micro.zip) |
 
 Extract the complete archive and follow the instructions in the tool's directory.
 
